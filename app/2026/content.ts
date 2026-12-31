@@ -19,7 +19,7 @@ export type Day = {
 export const unlisted = true
 
 // From this moment (Malaysia time) the page is a 404, unless the address ends in ?view=true.
-export const closes = new Date('2027-01-02T00:00:00+08:00')
+export const closes = new Date('2027-01-04T00:00:00+08:00')
 
 export const name = 'Ming Liang'
 
