@@ -1,6 +1,7 @@
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
-import { counted, days, letter, name, type Day } from './content'
+import { closes, counted, days, letter, name, type Day } from './content'
 
 const kinds = { went: 'Went', made: 'Made', together: 'Together', live: 'Live' }
 const ratio = { wide: 4 / 3, square: 1, tall: 3 / 4 }
@@ -133,7 +134,11 @@ function Month({ month }: { month: (typeof months)[number] }) {
   )
 }
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }) {
+  // ponytail: a closed door, not a lock. Photos still open by direct link; use a password if this must be private.
+  const { view } = await searchParams
+  if (Date.now() >= closes.getTime() && view !== 'true') notFound()
+
   return (
     <main>
       <header className="cover">

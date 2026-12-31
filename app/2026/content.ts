@@ -18,6 +18,9 @@ export type Day = {
 // While true, search engines are asked not to list the page. Anyone with the link can still open it.
 export const unlisted = true
 
+// From this moment (Malaysia time) the page is a 404, unless the address ends in ?view=true.
+export const closes = new Date('2027-01-02T00:00:00+08:00')
+
 export const name = 'Ming Liang'
 
 // Copies in public/2026/ have no GPS or camera data. Only publish copies, never the originals.
