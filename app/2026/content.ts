@@ -15,8 +15,8 @@ export type Day = {
   focus?: string // which part to keep when the shape crops the photo: '50% 0%' top, '50% 100%' bottom
 }
 
-// While true, the closing letter carries a "Sample" tag and the page stays out of search engines.
-export const draft = true
+// While true, search engines are asked not to list the page. Anyone with the link can still open it.
+export const unlisted = true
 
 export const name = 'Ming Liang'
 
@@ -35,7 +35,7 @@ export const days: Day[] = [
   { date: '2026-05-31', kind: 'together', shape: 'wide', photo: '0531.webp', title: 'Eleven at night, table for eight', note: 'Nobody in a hurry to go home.' },
 
   { date: '2026-06-07', kind: 'went', shape: 'tall', photo: '0607.webp', place: 'Taipei', title: '4.25 am, by bike', note: 'Taipei was asleep. We were not.' },
-  { date: '2026-06-07', kind: 'went', shape: 'tall', photo: '0607-2.webp', place: 'Taipei', title: 'Breakfast before sunrise', note: 'Nineteen minutes later: egg crepes, dumplings, two big cups.' },
+  { date: '2026-06-07', kind: 'went', shape: 'tall', photo: '0607-2.webp', place: 'Taipei', title: 'Dinner at 4.44 am', note: 'Nineteen minutes later: egg crepes, dumplings, two big cups.' },
   { date: '2026-06-08', kind: 'went', shape: 'wide', focus: '50% 62%', photo: '0608.webp', place: 'Jiufen', title: 'Jiufen, inside a cloud' },
   { date: '2026-06-10', kind: 'went', shape: 'tall', photo: '0610.webp', place: 'Taipei', title: 'Ximending, shoulder to shoulder' },
   { date: '2026-06-11', kind: 'went', shape: 'tall', photo: '0611.webp', place: 'Taipei', title: 'Palm trees, past midnight', note: 'Riding through National Taiwan University.' },
@@ -90,8 +90,8 @@ export const letter = {
   lines: [
     'Go to the show. It might come to you a year later.',
     'Check the car battery before crossing a border.',
-    'Say yes to breakfast at 4.44 am.',
+    'Say yes to dinner at 4.44 am.',
   ],
-  close: 'Thank you to everyone who rode, queued, ran and got stranded with me.',
+  close: 'Thank you to everyone who rode, queued, ran and got stranded with me. It has been a hectic year, both physically and mentally, but I am grateful for the people who made it worthwhile.',
   next: 'On to 2027',
 }

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Anybody, Figtree } from 'next/font/google'
-import { draft, name } from './content'
+import { name, unlisted } from './content'
 import './recap.css'
 
 const display = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--display' })
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: `${name}’s 2026`,
   description: 'A year in 365 tiles, one for each day.',
-  robots: draft ? { index: false } : undefined,
+  robots: unlisted ? { index: false } : undefined,
 }
 
 export const viewport: Viewport = { themeColor: '#eceef2' }

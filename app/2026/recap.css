@@ -295,17 +295,6 @@ i, b { display: block; }
 }
 @keyframes beckon { from { box-shadow: 0 0 0 0 var(--butter); } 70%, to { box-shadow: 0 0 0 9px transparent; } }
 
-.draft {
-  width: fit-content;
-  margin-top: 14px;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .moment:hover .frame img { scale: 1.04; }
 }

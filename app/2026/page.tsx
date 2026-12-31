@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { counted, days, draft, letter, name, type Day } from './content'
+import { counted, days, letter, name, type Day } from './content'
 
 const kinds = { went: 'Went', made: 'Made', together: 'Together', live: 'Live' }
 const ratio = { wide: 4 / 3, square: 1, tall: 3 / 4 }
@@ -133,8 +133,6 @@ function Month({ month }: { month: (typeof months)[number] }) {
   )
 }
 
-const sample = draft && <p className="draft">Sample</p>
-
 export default function Page() {
   return (
     <main>
@@ -208,7 +206,6 @@ export default function Page() {
       <footer className="bento letter">
         <div className="lessons">
           <h2>{letter.title}</h2>
-          {sample}
           <ul>
             {letter.lines.map((line) => (
               <li key={line}>{line}</li>
