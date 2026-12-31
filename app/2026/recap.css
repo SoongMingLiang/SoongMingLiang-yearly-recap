@@ -1,0 +1,331 @@
+:root {
+  color-scheme: light;
+  --bg: #eceef2;
+  --raised: #fff;
+  --dim: #d3d7df;
+  --text: #14161c;
+  --ink: #14161c; /* text on the coloured cells */
+  --day: #14161c; /* ordinary days in the big 2026 */
+  --butter: #ffd95a;
+  --pink: #ffa6cb;
+  --blue: #3e97ff;
+  --flame: #ff6b3d;
+  --live: #35c99a;
+  --gutter: max(5vw, 16px);
+  --gap: clamp(10px, 1vw, 16px);
+  --round: clamp(16px, 1.5vw, 24px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 var(--body), system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, strong, .frame span {
+  font-family: var(--display), system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+ul, ol { list-style: none; }
+i, b { display: block; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.went { --kind: var(--blue); }
+.made { --kind: var(--flame); }
+.together { --kind: var(--pink); }
+.live { --kind: var(--live); }
+
+/* Cover: 365 tiles that spell 2026, then settle into a calendar.
+   The box is 38 x 15 units (18 x 32 on portrait screens) in both states. */
+.cover { --cols: 38; --rows: 15; --u: min(90vw / 38, 60svh / 15); }
+.pin {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 20px;
+  padding: 28px var(--gutter);
+  overflow-x: clip;
+}
+.pin h1 { font-size: 24px; font-stretch: 125%; }
+.tiles {
+  position: relative;
+  place-self: center;
+  width: calc(var(--cols) * var(--u));
+  height: calc(var(--rows) * var(--u));
+}
+.tiles > a, .tiles > i {
+  --x0: calc(var(--gx) + var(--c));
+  --y0: calc(var(--gy) + var(--r));
+  --x1: calc(var(--d) + 7);
+  --y1: calc(var(--m) * 1.25);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(var(--u) * .88);
+  height: calc(var(--u) * .88);
+  border-radius: calc(var(--u) * .16);
+  background: var(--kind, var(--day));
+  translate: calc(var(--x0) * var(--u)) calc(var(--y0) * var(--u));
+}
+.tiles > a { z-index: 1; }
+.g0 { --gx: 0; --gy: 0; }
+.g1 { --gx: 10; --gy: 0; }
+.g2 { --gx: 20; --gy: 0; }
+.g3 { --gx: 30; --gy: 0; }
+.tiles > a::before { content: ''; position: absolute; inset: -4px; }
+@media (hover: hover) { .tiles > a:is(:hover, :focus-visible)::after { display: block; } }
+.tiles > a::after {
+  display: none;
+  content: attr(data-title);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tiles > a.late::after { left: auto; right: 0; }
+.tiles > a:is(:hover, :focus-visible) { z-index: 2; }
+.label {
+  position: absolute;
+  top: calc(var(--m) * 1.25 * var(--u));
+  left: 0;
+  line-height: calc(var(--u) * .88);
+  opacity: 0;
+}
+.captions { display: grid; gap: 16px; font-size: 20px; }
+.after p { font: 800 clamp(24px, 3vw, 40px)/1.1 var(--display), sans-serif; text-wrap: balance; }
+.after ul { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 17px; }
+.after li { display: flex; align-items: center; gap: 8px; }
+.after li::before { content: ''; width: 16px; height: 16px; border-radius: 3px; background: var(--kind); }
+
+@media (orientation: portrait) {
+  .cover { --cols: 18; --rows: 32; --u: min(90vw / 18, (100svh - 238px) / 32); }
+  .pin { gap: 14px; padding-block: 20px; }
+  .g1 { --gx: 10; --gy: 0; }
+  .g2 { --gx: 0; --gy: 17; }
+  .g3 { --gx: 10; --gy: 17; }
+  .tiles > a, .tiles > i { --x1: calc(var(--m) * 1.5); --y1: calc(var(--d) + 1); }
+  .label {
+    top: 0;
+    left: calc(var(--m) * 1.5 * var(--u));
+    width: calc(var(--u) * .88);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: 1em;
+    text-indent: .15em;
+    translate: 0 -4px;
+  }
+  .captions { font-size: 17px; }
+  .pin h1 { font-size: 21px; }
+}
+
+/* Without scroll timelines, or with reduced motion, the cover simply stays as "2026". */
+@media (prefers-reduced-motion: no-preference) {
+  .tiles > a, .tiles > i { animation: pop .5s calc(var(--i) * 3ms) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .cover { height: 340svh; view-timeline-name: --cover; }
+    .pin { position: sticky; top: 0; height: 100svh; }
+    .tiles > a, .tiles > i {
+      animation-name: pop, unfold;
+      animation-duration: .5s, auto;
+      animation-delay: calc(var(--i) * 3ms), 0s;
+      animation-timing-function: cubic-bezier(.2, 1.4, .4, 1), ease-in-out;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, --cover;
+      animation-range-start: normal, contain calc(6% + var(--i) * .06%);
+      animation-range-end: normal, contain calc(40% + var(--i) * .1%);
+    }
+    .tiles > i {
+      animation-name: pop, unfold, hush;
+      animation-duration: .5s, auto, auto;
+      animation-delay: calc(var(--i) * 3ms), 0s, 0s;
+      animation-timing-function: cubic-bezier(.2, 1.4, .4, 1), ease-in-out, linear;
+      animation-fill-mode: backwards, both, both;
+      animation-timeline: auto, --cover, --cover;
+      animation-range-start: normal, contain calc(6% + var(--i) * .06%), contain 50%;
+      animation-range-end: normal, contain calc(40% + var(--i) * .1%), contain 78%;
+    }
+    .captions > * { grid-area: 1 / 1; align-self: end; }
+    .before { animation: leave linear both; animation-timeline: --cover; animation-range: contain 2% contain 16%; }
+    .after, .label { animation: arrive linear both; animation-timeline: --cover; animation-range: contain 62% contain 80%; }
+
+    .month h2 { animation: stretch linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes pop { from { scale: 0; } }
+@keyframes unfold { to { translate: calc(var(--x1) * var(--u)) calc(var(--y1) * var(--u)); } }
+@keyframes hush { to { opacity: .2; } }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stretch { from { font-stretch: 50%; } }
+
+/* Bento: every section below the cover is a 12-column box of cells */
+.bento {
+  --row: clamp(230px, 19vw, 340px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--row), auto);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  padding: clamp(20px, 2.6vw, 44px) var(--gutter);
+}
+.bento > * { border-radius: var(--round); overflow: hidden; }
+.bento h2 { line-height: .95; }
+
+/* Months */
+.head {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: var(--raised);
+  container-type: inline-size;
+}
+.head h2 {
+  font-size: min(calc(var(--row) * .5), calc(100cqw / var(--em)));
+  font-stretch: calc(var(--stretch) * 1%);
+  white-space: nowrap;
+}
+.strip { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+.strip i { aspect-ratio: 1; border-radius: 16%; background: var(--kind, var(--dim)); }
+
+.moment { display: flex; flex-direction: column; background: var(--kind); color: var(--ink); }
+.frame { position: relative; flex: 1 1 auto; min-height: 150px; overflow: hidden; background: var(--kind); scroll-margin-top: 16px; container-type: size; }
+.frame :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+.frame video { position: absolute; inset: 0; }
+.frame img { transition: scale .5s cubic-bezier(.2, .7, .3, 1); }
+.frame span { position: absolute; left: 4cqw; bottom: -9cqh; font-size: 84cqh; font-stretch: 60%; line-height: 1; letter-spacing: .02em; }
+.caption { padding: 14px 18px 18px; }
+.when { font-size: 14px; font-weight: 500; }
+.moment h3 { margin: 3px 0 5px; font-size: clamp(19px, 1.6vw, 26px); font-stretch: 110%; }
+.caption h3 ~ p { font-size: 16px; line-height: 1.4; }
+
+.tall { grid-column: span 3; grid-row: span 2; }
+.big { grid-column: span 6; grid-row: span 2; }
+.low { grid-column: 1 / span 6; grid-row: 2; }
+.duo { grid-column: span 6; grid-row: span 2; }
+.full { grid-column: span 12; grid-row: span 2; }
+.low, .duo, .full { flex-direction: row; }
+.low .frame, .duo .frame { flex: 0 0 58%; }
+.full .frame { flex: 0 0 66%; }
+.low .caption, .duo .caption, .full .caption { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+.low .caption h3, .duo .caption h3, .full .caption h3 { margin-top: auto; }
+.n2 .head { grid-row: 1 / span 2; }
+
+/* One photo: its caption becomes a cell of its own. --split is where the photo starts. */
+.solo { display: contents; }
+.n1 { --split: 6; }
+.n1.square { --split: 7; }
+.n1.tall { --split: 9; grid-column: auto; grid-row: auto; }
+.n1 .head { grid-area: 1 / 1 / 2 / var(--split); }
+.solo > * { border-radius: var(--round); }
+.solo .caption { grid-area: 2 / 1 / 3 / var(--split); display: flex; flex-direction: column; padding: 24px; background: var(--kind); }
+.solo .frame { grid-area: 1 / var(--split) / 3 / 13; }
+.solo .caption h3 { margin: auto 0 8px; font-size: clamp(28px, 3.3vw, 56px); }
+.solo .caption h3 ~ p { font-size: 18px; }
+
+.ordinary {
+  grid-column: span 6;
+  display: flex;
+  align-items: end;
+  padding: 24px;
+  background: var(--butter);
+  color: var(--ink);
+  font: 800 clamp(24px, 2.6vw, 42px)/1.05 var(--display), sans-serif;
+  text-wrap: balance;
+}
+.moment:has(.frame:target):not(.solo), .solo .frame:target { outline: 4px solid var(--text); outline-offset: 3px; }
+
+/* Counted in days: largest number first, in the largest cell */
+.title { grid-column: span 4; padding: 24px; background: var(--raised); }
+.title h2 { font-size: clamp(34px, 3.9vw, 64px); font-stretch: 110%; }
+.stat { grid-column: span 4; display: flex; flex-direction: column; padding: 24px; background: var(--kind, var(--butter)); color: var(--ink); }
+.stat:nth-child(2) { grid-column: span 8; }
+.stat strong { font-size: clamp(80px, 9.6vw, 170px); font-stretch: 75%; line-height: .8; }
+.stat h3 { margin: 18px 0 4px; font-size: clamp(19px, 1.7vw, 28px); font-stretch: 110%; }
+.stat p { margin-bottom: 20px; }
+/* ponytail: one tile size, right for counts up to about 30; shrink it if a number gets much bigger */
+.stat div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.stat i { width: clamp(22px, 3.2vw, 56px); aspect-ratio: 1; border-radius: 16%; background: var(--ink); }
+
+/* Letter */
+.letter { padding-bottom: clamp(40px, 5vw, 80px); }
+.lessons { grid-column: span 8; grid-row: span 2; display: flex; flex-direction: column; padding: 28px; background: var(--pink); color: var(--ink); }
+.lessons h2 { font-size: clamp(26px, 2.6vw, 40px); font-stretch: 125%; }
+.lessons ul { display: grid; gap: clamp(16px, 1.6vw, 28px); margin-top: auto; padding-top: 40px; }
+.lessons li { font: 800 clamp(34px, 5vw, 88px)/.95 var(--display), sans-serif; font-stretch: 60%; text-wrap: balance; }
+.thanks { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 24px; background: var(--raised); font-size: 20px; line-height: 1.4; }
+.thanks p:last-child { font-weight: 600; }
+.next { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 24px; background: var(--ink); color: var(--raised); }
+.next h3 { font-size: clamp(24px, 2vw, 32px); font-stretch: 125%; }
+/* 2027, still empty: days light up in order from 1 January, then clear again.
+   content-visibility keeps all of it asleep until the block is near the screen. */
+.next [aria-hidden] {
+  box-sizing: content-box;
+  display: grid;
+  grid-template: repeat(17, 1fr) / repeat(38, 1fr);
+  aspect-ratio: 38 / 17;
+  margin: -10px;
+  padding: 10px;
+  content-visibility: auto;
+}
+.next i { margin: 9%; border-radius: 16%; background: rgb(255 255 255 / .16); }
+.next i:first-child { background: var(--butter); }
+@media (prefers-reduced-motion: no-preference) {
+  .next i { animation: fill 12s calc(1s + var(--i) * 11ms) infinite; }
+  .next i:first-child { animation: beckon 2s infinite; }
+}
+@keyframes fill {
+  0%, 60%, 100% { background: rgb(255 255 255 / .16); }
+  2%, 52% { background: var(--kind, var(--butter)); }
+}
+@keyframes beckon { from { box-shadow: 0 0 0 0 var(--butter); } 70%, to { box-shadow: 0 0 0 9px transparent; } }
+
+.draft {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .moment:hover .frame img { scale: 1.04; }
+}
+
+/* Phones and small tablets: the same boxes on two columns */
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .bento > *, .bento .stat:nth-child(2), .n1 .head, .solo .caption, .solo .frame { grid-area: auto; grid-column: span 2; }
+  .bento .tall:not(.month), .bento .stat:nth-child(n + 4) { grid-column: span 1; }
+  .head { padding: 18px; }
+  .head h2 { font-size: min(110px, calc(100cqw / var(--em))); }
+  .low, .duo, .full { flex-direction: column; }
+  .moment .frame { flex: 1 0 auto; aspect-ratio: var(--ratio); }
+  .big .frame, .low .frame { aspect-ratio: 4 / 3; }
+  .tall .caption { padding: 11px 12px 14px; }
+  .tall .when { font-size: 13px; line-height: 1.35; }
+  .tall h3 { font-size: 18px; font-stretch: 90%; }
+  .tall .caption h3 ~ p { font-size: 14px; }
+  .low .caption, .duo .caption, .full .caption { padding: 14px 18px 18px; }
+  .solo .caption, .stat, .title, .ordinary, .thanks, .next { padding: 18px; }
+  .solo .caption h3 { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
